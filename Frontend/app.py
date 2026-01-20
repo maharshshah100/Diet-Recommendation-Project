@@ -2,8 +2,12 @@ import base64
 import streamlit as st
 from langchain_core.prompts import PromptTemplate
 from langchain_groq import ChatGroq
+from dotenv import load_dotenv
+
 import os
 import requests
+load_dotenv()
+
 BACKEND_URL = "http://localhost:3001/api/auth"
 
 # -------------------------------------------------------------------
@@ -124,10 +128,8 @@ input, select, .stSelectbox > div {
 # -------------------------------------------------------------------
 # LLM CONFIG
 # -------------------------------------------------------------------
-os.environ["GROQ_API_KEY"] = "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"
-
 llm = ChatGroq(
-    api_key=os.environ["GROQ_API_KEY"],
+    api_key=os.getenv("GROQ_API_KEY"),
     model="llama-3.3-70b-versatile"
 )
 
